@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CampusBoard — UI Wireframes</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #ffffff;
+    --bg2:       #f5f5f3;
+    --bg3:       #efefec;
+    --border:    rgba(0,0,0,0.12);
+    --border2:   rgba(0,0,0,0.22);
+    --text:      #1a1a18;
+    --text2:     #6b6b67;
+    --text3:     #9b9b96;
+    --radius:    8px;
+    --radius-lg: 12px;
+    --indigo:    #2D3270;
+    --violet:    #4A4FA8;
+    --gold:      #E8A020;
+    --teal:      #0D9488;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:      #1c1c1a;
+      --bg2:     #242422;
+      --bg3:     #2c2c2a;
+      --border:  rgba(255,255,255,0.10);
+      --border2: rgba(255,255,255,0.20);
+      --text:    #e8e8e4;
+      --text2:   #9b9b96;
+      --text3:   #6b6b67;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: var(--bg3);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── top chrome ── */
+  .chrome {
+    background: var(--bg);
+    border-bottom: 0.5px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .chrome-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+  .chrome-sep {
+    font-size: 12px;
+    color: var(--text3);
+  }
+  .scr-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1;
+  }
+  .scr-btn {
+    font-size: 12px;
+    padding: 4px 12px;
+    border: 0.5px solid var(--border2);
+    border-radius: 20px;
+    background: var(--bg);
+    color: var(--text2);
+    cursor: pointer;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .scr-btn:hover { background: var(--bg2); color: var(--text); }
+  .scr-btn.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+
+  /* ── screen wrapper ── */
+  .screen-wrap {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 16px 40px;
+  }
+  .screen-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text3);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-left: 2px;
+  }
+  .wf {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: none;
+  }
+  .wf.active { display: block; }
+
+  /* ── nav bar ── */
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    background: var(--bg2);
+    border-bottom: 0.5px solid var(--border);
+    gap: 12px;
+  }
+  .nav-logo { font-weight: 600; font-size: 14px; color: var(--indigo); }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-link {
+    font-size: 12px;
+    color: var(--text2);
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: var(--radius);
+    transition: background .15s;
+  }
+  .nav-link:hover { background: var(--bg3); }
+  .nav-link.act {
+    background: #EEEDFE;
+    color: #3C3489;
+    font-weight: 500;
+  }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .nav-user { font-size: 12px; color: var(--text2); }
+
+  /* ── avatar ── */
+  .avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: #EEEDFE;
+    color: #3C3489;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .avatar.admin { background: #FAECE7; color: #712B13; }
+
+  /* ── page body ── */
+  .page-body { padding: 20px 18px; }
+
+  /* ── cards ── */
+  .card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+  }
+  .card + .card { margin-top: 10px; }
+
+  /* ── badges ── */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .badge-pending  { background: #FAEEDA; color: #633806; }
+  .badge-approved { background: #EAF3DE; color: #27500A; }
+  .badge-rejected { background: #FCEBEB; color: #791F1F; }
+  .badge-event    { background: #EEEDFE; color: #3C3489; }
+  .badge-notice   { background: #E1F5EE; color: #085041; }
+  .badge-student  { background: #E1F5EE; color: #085041; }
+  .badge-staff    { background: #EEEDFE; color: #3C3489; }
+
+  /* ── inputs ── */
+  input, select, textarea {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 7px 10px;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--indigo);
+    box-shadow: 0 0 0 3px rgba(45,50,112,.12);
+  }
+  textarea { resize: vertical; height: 80px; }
+
+  /* ── buttons ── */
+  .btn {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 7px 14px;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s;
+  }
+  .btn:hover { background: var(--bg2); }
+  .btn.primary { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+  .btn.primary:hover { background: #232660; }
+  .btn.success { background: #EAF3DE; color: #27500A; border-color: #97C459; }
+  .btn.success:hover { background: #d4e8c0; }
+  .btn.danger  { background: #FCEBEB; color: #791F1F; border-color: #F09595; }
+  .btn.danger:hover  { background: #f8d8d8; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+  /* ── layout helpers ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+  .flex-row { display: flex; gap: 8px; align-items: center; }
+  .divider { border: none; border-top: 0.5px solid var(--border); margin: 12px 0; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 10px;
+  }
+  .mb8  { margin-bottom: 8px; }
+  .mb12 { margin-bottom: 12px; }
+  .mb16 { margin-bottom: 16px; }
+  .mb20 { margin-bottom: 20px; }
+
+  /* ── form helpers ── */
+  .form-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .form-group { margin-bottom: 14px; }
+
+  /* ── stat cards ── */
+  .stat-card {
+    background: var(--bg2);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .stat-val { font-size: 24px; font-weight: 500; color: var(--text); }
+  .stat-lbl { font-size: 12px; color: var(--text2); margin-top: 3px; }
+
+  /* ── notice rows ── */
+  .notice-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .notice-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+  .notice-meta  { font-size: 12px; color: var(--text2); }
+
+  /* ── tabs ── */
+  .tab-bar {
+    display: flex;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .tab {
+    font-size: 13px;
+    padding: 8px 16px;
+    cursor: pointer;
+    color: var(--text2);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -0.5px;
+    transition: color .15s;
+  }
+  .tab.act { color: var(--indigo); border-bottom-color: var(--indigo); font-weight: 500; }
+
+  /* ── sidebar layout ── */
+  .sidebar-layout { display: grid; grid-template-columns: 170px 1fr; gap: 16px; }
+  .side-menu {
+    background: var(--bg2);
+    border-radius: var(--radius-lg);
+    padding: 10px;
+    height: fit-content;
+    border: 0.5px solid var(--border);
+  }
+  .side-item {
+    font-size: 13px;
+    padding: 7px 10px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    color: var(--text2);
+    margin-bottom: 2px;
+  }
+  .side-item.act {
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 500;
+    border: 0.5px solid var(--border);
+  }
+
+  /* ── calendar ── */
+  .cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; margin-top: 8px; }
+  .cal-hdr { font-size: 11px; text-align: center; color: var(--text3); font-weight: 600; padding: 4px 0; }
+  .cal-day { font-size: 12px; text-align: center; padding: 6px 4px; border-radius: var(--radius); color: var(--text2); }
+  .cal-day.has-event { background: #EEEDFE; color: #3C3489; font-weight: 600; cursor: pointer; }
+  .cal-day.today { background: var(--indigo); color: #fff; font-weight: 600; }
+
+  /* ── table ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th {
+    text-align: left;
+    padding: 9px 10px;
+    font-weight: 500;
+    color: var(--text2);
+    background: var(--bg2);
+    border-bottom: 0.5px solid var(--border);
+    font-size: 12px;
+  }
+  .data-table td { padding: 9px 10px; border-bottom: 0.5px solid var(--border); color: var(--text); }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--bg2); }
+
+  /* ── pinned notice ── */
+  .pinned-card {
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    border-top: 0.5px solid var(--border);
+    border-right: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    padding: 12px 14px;
+    background: var(--bg);
+    margin-bottom: 10px;
+  }
+
+  /* ── upload dropzone ── */
+  .dropzone {
+    border: 1px dashed var(--border2);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .dropzone p { font-size: 13px; color: var(--text2); }
+  .dropzone span { color: var(--indigo); cursor: pointer; }
+  .dropzone small { font-size: 11px; color: var(--text3); display: block; margin-top: 4px; }
+
+  /* ── info box ── */
+  .info-box {
+    background: #FAEEDA;
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #633806;
+    margin-top: 12px;
+  }
+
+  /* ── centered form wrapper ── */
+  .form-wrap { max-width: 400px; margin: 24px auto; }
+  .form-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+
+  /* ── RSVP event card ── */
+  .event-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+  .event-meta { font-size: 12px; color: var(--text2); margin-bottom: 10px; }
+
+  /* ── footer strip ── */
+  .wf-footer {
+    background: var(--bg2);
+    border-top: 0.5px solid var(--border);
+    padding: 8px 18px;
+    font-size: 11px;
+    color: var(--text3);
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<div class="chrome">
+  <span class="chrome-title">CampusBoard Wireframes</span>
+  <span class="chrome-sep">·</span>
+  <div class="scr-btns" id="switcher"></div>
+</div>
+
+<div class="screen-wrap">
+  <p class="screen-label" id="screen-label">Login</p>
+
+  <!-- ════════════════════════════════════════
+       SCREEN 1 — LOGIN
+  ════════════════════════════════════════ -->
+  <div class="wf active" id="s-login">
+    <div class="nav-bar">
+      <span class="nav-logo">CampusBoard</span>
+    </div>
+    <div class="page-body">
+      <div class="form-wrap" style="margin-top:16px">
+        <div class="form-card">
+          <p style="font-size:18px;font-weight:500;margin-bottom:4px">Welcome back</p>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:20px">Sign in with your university account</p>
+          <div class="form-group">
+            <label class="form-label">University email</label>
+            <input type="email" placeholder="you@university.ac">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" placeholder="••••••••">
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+            <span style="font-size:12px;color:var(--indigo);cursor:pointer">Forgot password?</span>
+          </div>
+          <button class="btn primary" style="width:100%;margin-bottom:10px">Sign in</button>
+          <p style="font-size:12px;text-align:center;color:var(--text2);margin-bottom:14px">
+            Don't have an account? <span style="color:var(--indigo);cursor:pointer">Register</span>
+          </p>
+          <hr class="divider">
+          <button class="btn" style="width:100%;font-size:12px">Sign in with University SSO</button>
+        </div>
+      </div>
+    </div>
+    <div class="wf-footer"><span>Screen 1 of 7</span><span>UC-1 — Register &amp; log in</span></div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SCREEN 2 — REGISTER
+  ════════════════════════════════════════ -->
+  <div class="wf" id="s-register">
+    <div class="nav-bar">
+      <span class="nav-logo">CampusBoard</span>
+    </div>
+    <div class="page-body">
+      <div class="form-wrap" style="max-width:420px;margin-top:16px">
+        <div class="form-card">
+          <p style="font-size:18px;font-weight:500;margin-bottom:4px">Create account</p>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:20px">Use your university email to register</p>
+          <div class="form-group">
+            <label class="form-label">Full name</label>
+            <input type="text" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">University email</label>
+            <input type="email" placeholder="you@university.ac">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" placeholder="Minimum 8 characters">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm password</label>
+            <input type="password" placeholder="Repeat password">
+          </div>
+          <div style="background:#E1F5EE;border-radius:var(--radius);padding:10px 12px;margin-bottom:16px;font-size:12px;color:#085041">
+            A verification link will be sent to your university email.
+          </div>
+          <button class="btn primary" style="width:100%;margin-bottom:10px">Create account</button>
+          <p style="font-size:12px;text-align:center;color:var(--text2)">
+            Already have an account? <span style="color:var(--indigo);cursor:pointer">Sign in</span>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="wf-footer"><span>Screen 2 of 7</span><span>UC-1 — Register &amp; log in (FR-A1)</span></div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SCREEN 3 — NOTICE BOARD
+  ════════════════════════════════════════ -->
+  <div class="wf" id="s-board">
+    <div class="nav-bar">
+      <span class="nav-logo">CampusBoard</span>
+      <div class="nav-links">
+        <span class="nav-link act">Notice board</span>
+        <span class="nav-link">Events</span>
+        <span class="nav-link">My RSVPs</span>
+        <span class="nav-link">Subscriptions</span>
+      </div>
+      <div class="nav-right">
+        <span class="nav-user">Danai M.</span>
+        <div class="avatar">DM</div>
+      </div>
+    </div>
+    <div class="page-body">
+      <div class="flex-row mb16">
+        <input placeholder="Search notices and events..." style="flex:2">
+        <select style="width:auto;flex:1">
+          <option>All categories</option>
+          <option>Academic</option>
+          <option>Events</option>
+          <option>IT &amp; Systems</option>
+          <option>Finance</option>
+          <option>Student Life</option>
+          <option>Facilities</option>
+        </select>
+        <select style="width:auto;flex:1">
+          <option>All departments</option>
+          <option>Computer Science</option>
+          <option>Engineering</option>
+          <option>Business</option>
+          <option>Registry</option>
+          <option>Library</option>
+        </select>
+        <button class="btn">Filter</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+        <span style="font-size:13px;color:var(--gold)">📌</span>
+        <span class="section-label" style="margin-bottom:0">Pinned</span>
+      </div>
+      <div class="pinned-card">
+        <div class="notice-row">
+          <div>
+            <div class="notice-title">End of semester exam timetable now available</div>
+            <div class="notice-meta">Academic · Registry Office · 20 Mar 2026</div>
+          </div>
+          <span class="badge badge-notice">Notice</span>
+        </div>
+      </div>
+      <div class="pinned-card">
+        <div class="notice-row">
+          <div>
+            <div class="notice-title">Important: campus access policy updated for exam period</div>
+            <div class="notice-meta">Facilities · Campus Security · 19 Mar 2026</div>
+          </div>
+          <span class="badge badge-notice">Notice</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <div class="section-label mb12">Recent notices</div>
+
+      <div class="card">
+        <div class="notice-row">
+          <div>
+            <div class="notice-title">Library extended hours during exam period</div>
+            <div class="notice-meta">Facilities · Library Services · 19 Mar 2026</div>
+          </div>
+          <span class="badge badge-notice">Notice</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="notice-row">
+          <div>
+            <div class="notice-title">Guest lecture: AI in healthcare — Dr. S. Moyo</div>
+            <div class="notice-meta">Academic · Computer Science · 18 Mar 2026</div>
+          </div>
+          <span class="badge badge-event">Event</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="notice-row">
+          <div>
+            <div class="notice-title">Student union elections — voting opens Monday</div>
+            <div class="notice-meta">Student Life · Student Union · 17 Mar 2026</div>
+          </div>
+          <span class="badge badge-notice">Notice</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="notice-row">
+          <div>
+            <div class="notice-title">Wi-Fi maintenance: Building C offline Saturday 06:00–10:00</div>
+            <div class="notice-meta">IT &amp; Systems · ICT Department · 16 Mar 2026</div>
+          </div>
+          <span class="badge badge-notice">Notice</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="notice-row">
+          <div>
+            <div class="notice-title">Bursary applications for 2026/27 academic year now open</div>
+            <div class="notice-meta">Finance · Finance Office · 15 Mar 2026</div>
+          </div>
+          <span class="badge badge-notice">Notice</span>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:center;margin-top:16px;gap:6px">
+        <button class="btn" style="font-size:12px">Previous</button>
+        <button class="btn" style="background:var(--indigo);color:#fff;border-color:var(--indigo);font-size:12px">1</button>
+        <button class="btn" style="font-size:12px">2</button>
+        <button class="btn" style="font-size:12px">3</button>
+        <button class="btn" style="font-size:12px">Next</button>
+      </div>
+    </div>
+    <div class="wf-footer"><span>Screen 3 of 7</span><span>UC-2, UC-3 — Browse &amp; search notices (FR-N1, FR-N2, FR-N4)</span></div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SCREEN 4 — EVENTS
+  ════════════════════════════════════════ -->
+  <div class="wf" id="s-events">
+    <div class="nav-bar">
+      <span class="nav-logo">CampusBoard</span>
+      <div class="nav-links">
+        <span class="nav-link">Notice board</span>
+        <span class="nav-link act">Events</span>
+        <span class="nav-link">My RSVPs</span>
+        <span class="nav-link">Subscriptions</span>
+      </div>
+      <div class="nav-right">
+        <span class="nav-user">Danai M.</span>
+        <div class="avatar">DM</div>
+      </div>
+    </div>
+    <div class="page-body">
+      <div class="tab-bar">
+        <span class="tab act">List view</span>
+        <span class="tab">Calendar view</span>
+      </div>
+
+      <div class="grid2 mb20">
+        <div class="card">
+          <div class="event-card-top">
+            <span class="badge badge-event">Workshop</span>
+            <span style="font-size:11px;color:var(--text3)">24 Mar 2026</span>
+          </div>
+          <div class="notice-title mb8">Career fair prep workshop</div>
+          <div class="event-meta">Lecture Hall B &nbsp;·&nbsp; 14:00–16:00 &nbsp;·&nbsp; <span style="color:#27500A;font-weight:500">40 seats left</span></div>
+          <button class="btn success" style="width:100%;font-size:12px">RSVP to this event</button>
+        </div>
+        <div class="card">
+          <div class="event-card-top">
+            <span class="badge badge-event">Lecture</span>
+            <span style="font-size:11px;color:var(--text3)">25 Mar 2026</span>
+          </div>
+          <div class="notice-title mb8">Guest lecture: AI in healthcare</div>
+          <div class="event-meta">Auditorium &nbsp;·&nbsp; 10:00–11:30 &nbsp;·&nbsp; <span style="color:#E8A020;font-weight:500">12 seats left</span></div>
+          <button class="btn success" style="width:100%;font-size:12px">RSVP to this event</button>
+        </div>
+        <div class="card">
+          <div class="event-card-top">
+            <span class="badge badge-event">Social</span>
+            <span style="font-size:11px;color:var(--text3)">28 Mar 2026</span>
+          </div>
+          <div class="notice-title mb8">End of term student mixer</div>
+          <div class="event-meta">Student Centre &nbsp;·&nbsp; 17:00–20:00 &nbsp;·&nbsp; Open entry</div>
+          <button class="btn success" style="width:100%;font-size:12px">RSVP to this event</button>
+        </div>
+        <div class="card">
+          <div class="event-card-top">
+            <span class="badge" style="background:#FCEBEB;color:#791F1F">Full</span>
+            <span style="font-size:11px;color:var(--text3)">30 Mar 2026</span>
+          </div>
+          <div class="notice-title mb8">Data science bootcamp</div>
+          <div class="event-meta">Lab 3 &nbsp;·&nbsp; 09:00–17:00 &nbsp;·&nbsp; <span style="color:#791F1F;font-weight:500">0 seats left</span></div>
+          <button class="btn" style="width:100%;font-size:12px" disabled>Event is full</button>
+        </div>
+      </div>
+
+      <div class="section-label mb8">March 2026 — calendar</div>
+      <div class="cal-grid">
+        <span class="cal-hdr">Mon</span><span class="cal-hdr">Tue</span><span class="cal-hdr">Wed</span>
+        <span class="cal-hdr">Thu</span><span class="cal-hdr">Fri</span><span class="cal-hdr">Sat</span><span class="cal-hdr">Sun</span>
+        <span class="cal-day"></span><span class="cal-day"></span><span class="cal-day"></span>
+        <span class="cal-day"></span><span class="cal-day"></span><span class="cal-day">1</span><span class="cal-day">2</span>
+        <span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day">5</span>
+        <span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span><span class="cal-day">9</span>
+        <span class="cal-day">10</span><span class="cal-day">11</span><span class="cal-day">12</span>
+        <span class="cal-day">13</span><span class="cal-day">14</span><span class="cal-day">15</span><span class="cal-day">16</span>
+        <span class="cal-day">17</span><span class="cal-day">18</span><span class="cal-day">19</span>
+        <span class="cal-day">20</span><span class="cal-day">21</span><span class="today">22</span><span class="cal-day">23</span>
+        <span class="cal-day has-event" title="Career fair prep workshop">24</span>
+        <span class="cal-day has-event" title="Guest lecture: AI in healthcare">25</span>
+        <span class="cal-day">26</span><span class="cal-day">27</span>
+        <span class="cal-day has-event" title="End of term mixer">28</span>
+        <span class="cal-day">29</span>
+        <span class="cal-day has-event" title="Data science bootcamp">30</span>
+        <span class="cal-day">31</span>
+      </div>
+    </div>
+    <div class="wf-footer"><span>Screen 4 of 7</span><span>UC-4 — RSVP to event (FR-E1, FR-E2, FR-E3)</span></div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SCREEN 5 — POST NOTICE (STAFF)
+  ════════════════════════════════════════ -->
+  <div class="wf" id="s-post">
+    <div class="nav-bar">
+      <span class="nav-logo">CampusBoard</span>
+      <div class="nav-links">
+        <span class="nav-link">Notice board</span>
+        <span class="nav-link">Events</span>
+        <span class="nav-link">My posts</span>
+      </div>
+      <div class="nav-right">
+        <span class="nav-user">Dr. Chikwanda</span>
+        <div class="avatar">JC</div>
+      </div>
+    </div>
+    <div class="page-body">
+      <p style="font-size:16px;font-weight:500;margin-bottom:16px">Create a new post</p>
+      <div class="tab-bar">
+        <span class="tab act">Notice</span>
+        <span class="tab">Event</span>
+      </div>
+      <div style="max-width:600px">
+        <div class="form-group">
+          <label class="form-label">Title *</label>
+          <input type="text" placeholder="Notice title (keep it clear and concise)">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Body *</label>
+          <textarea placeholder="Write the full notice content here..."></textarea>
+        </div>
+        <div class="grid2">
+          <div class="form-group">
+            <label class="form-label">Category *</label>
+            <select>
+              <option>Academic</option><option>IT &amp; Systems</option>
+              <option>Finance</option><option>Student Life</option><option>Facilities</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Department *</label>
+            <select>
+              <option>Computer Science</option><option>Engineering</option>
+              <option>Registry</option><option>Library</option><option>Finance Office</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Expiry date (optional)</label>
+          <input type="date">
+        </div>
+        <label class="form-label">Attachment (optional)</label>
+        <div class="dropzone">
+          <p>Drag a file here or <span>browse</span></p>
+          <small>PDF, PNG, JPG — max 5MB</small>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+          <button class="btn">Discard</button>
+          <button class="btn">Save draft</button>
+          <button class="btn primary">Submit for approval</button>
+        </div>
+        <div class="info-box">
+          Your notice will be reviewed by an admin before it appears publicly on the board. You will receive an email once it is approved or rejected.
+        </div>
+      </div>
+    </div>
+    <div class="wf-footer"><span>Screen 5 of 7</span><span>UC-6 — Post a notice (FR-N1, FR-NT1)</span></div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SCREEN 6 — ADMIN DASHBOARD
+  ════════════════════════════════════════ -->
+  <div class="wf" id="s-admin">
+    <div class="nav-bar">
+      <span class="nav-logo">CampusBoard</span>
+      <div class="nav-links">
+        <span class="nav-link act">Dashboard</span>
+        <span class="nav-link">Pending <span class="badge badge-pending" style="margin-left:4px">4</span></span>
+        <span class="nav-link">Users</span>
+        <span class="nav-link">Categories</span>
+        <span class="nav-link">Reports</span>
+      </div>
+      <div class="nav-right">
+        <span class="nav-user">Admin</span>
+        <div class="avatar admin">AD</div>
+      </div>
+    </div>
+    <div class="page-body">
+      <div class="section-label mb12">Overview</div>
+      <div class="grid4 mb20">
+        <div class="stat-card"><div class="stat-val">248</div><div class="stat-lbl">Active users</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:#633806">4</div><div class="stat-lbl">Pending approval</div></div>
+        <div class="stat-card"><div class="stat-val">91%</div><div class="stat-lbl">Approval rate</div></div>
+        <div class="stat-card"><div class="stat-val">37</div><div class="stat-lbl">RSVPs this week</div></div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <div class="section-label mb12">Pending posts</div>
+          <div class="card mb12">
+            <div class="notice-row mb8">
+              <div>
+                <div class="notice-title">New lab booking system launch</div>
+                <div class="notice-meta">Dr. Chikwanda · Notice · IT &amp; Systems</div>
+              </div>
+              <span class="badge badge-pending">Pending</span>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="btn success" style="flex:1;font-size:12px">Approve</button>
+              <button class="btn danger" style="flex:1;font-size:12px">Reject</button>
+              <button class="btn" style="font-size:12px">Preview</button>
+            </div>
+          </div>
+          <div class="card mb12">
+            <div class="notice-row mb8">
+              <div>
+                <div class="notice-title">Python bootcamp — Dept of CS</div>
+                <div class="notice-meta">Mr. Banda · Event · Academic</div>
+              </div>
+              <span class="badge badge-pending">Pending</span>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="btn success" style="flex:1;font-size:12px">Approve</button>
+              <button class="btn danger" style="flex:1;font-size:12px">Reject</button>
+              <button class="btn" style="font-size:12px">Preview</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="notice-row mb8">
+              <div>
+                <div class="notice-title">Tuition fee deadline reminder</div>
+                <div class="notice-meta">Finance Office · Notice · Finance</div>
+              </div>
+              <span class="badge badge-pending">Pending</span>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="btn success" style="flex:1;font-size:12px">Approve</button>
+              <button class="btn danger" style="flex:1;font-size:12px">Reject</button>
+              <button class="btn" style="font-size:12px">Preview</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label mb12">Recent activity log</div>
+          <div class="card">
+            <div style="font-size:13px;color:var(--text);margin-bottom:2px;font-weight:500">Approved notice</div>
+            <div style="font-size:12px;color:var(--text2);margin-bottom:10px">"End of semester exam timetable" · Today 09:14</div>
+            <hr class="divider">
+            <div style="font-size:13px;color:var(--text);margin-bottom:2px;font-weight:500">Rejected post</div>
+            <div style="font-size:12px;color:var(--text2);margin-bottom:10px">"Off-campus event flyer" · Yesterday 16:45</div>
+            <hr class="divider">
+            <div style="font-size:13px;color:var(--text);margin-bottom:2px;font-weight:500">New user registered</div>
+            <div style="font-size:12px;color:var(--text2);margin-bottom:10px">T. Phiri (t.phiri@uni.ac) · Yesterday 14:02</div>
+            <hr class="divider">
+            <div style="font-size:13px;color:var(--text);margin-bottom:2px;font-weight:500">Pinned notice</div>
+            <div style="font-size:12px;color:var(--text2);margin-bottom:10px">"End of semester timetable" · 20 Mar 11:30</div>
+            <hr class="divider">
+            <div style="font-size:13px;color:var(--text);margin-bottom:2px;font-weight:500">User suspended</div>
+            <div style="font-size:12px;color:var(--text2)">S. Banda (s.banda@uni.ac) · 19 Mar 09:05</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wf-footer"><span>Screen 6 of 7</span><span>UC-8, UC-9, UC-11 — Admin moderation (FR-M1, FR-M2, FR-M4)</span></div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SCREEN 7 — USER MANAGEMENT
+  ════════════════════════════════════════ -->
+  <div class="wf" id="s-users">
+    <div class="nav-bar">
+      <span class="nav-logo">CampusBoard</span>
+      <div class="nav-links">
+        <span class="nav-link">Dashboard</span>
+        <span class="nav-link">Pending <span class="badge badge-pending" style="margin-left:4px">4</span></span>
+        <span class="nav-link act">Users</span>
+        <span class="nav-link">Categories</span>
+        <span class="nav-link">Reports</span>
+      </div>
+      <div class="nav-right">
+        <span class="nav-user">Admin</span>
+        <div class="avatar admin">AD</div>
+      </div>
+    </div>
+    <div class="page-body">
+      <div class="flex-row mb16">
+        <input placeholder="Search by name or email..." style="flex:2">
+        <select style="width:auto;flex:1">
+          <option>All roles</option>
+          <option>Student</option>
+          <option>Staff</option>
+          <option>Admin</option>
+        </select>
+        <select style="width:auto;flex:1">
+          <option>All statuses</option>
+          <option>Active</option>
+          <option>Unverified</option>
+          <option>Suspended</option>
+        </select>
+        <button class="btn primary">+ Add user</button>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:500">Danai Mwangi</td>
+            <td style="color:var(--text2)">d.mwangi@uni.ac</td>
+            <td><span class="badge badge-student">Student</span></td>
+            <td><span class="badge badge-approved">Active</span></td>
+            <td style="color:var(--text2)">Jan 2026</td>
+            <td><button class="btn" style="font-size:11px;padding:3px 8px">Edit</button></td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">Dr. J. Chikwanda</td>
+            <td style="color:var(--text2)">j.chikwanda@uni.ac</td>
+            <td><span class="badge badge-staff">Staff</span></td>
+            <td><span class="badge badge-approved">Active</span></td>
+            <td style="color:var(--text2)">Sep 2024</td>
+            <td><button class="btn" style="font-size:11px;padding:3px 8px">Edit</button></td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">T. Phiri</td>
+            <td style="color:var(--text2)">t.phiri@uni.ac</td>
+            <td><span class="badge badge-student">Student</span></td>
+            <td><span class="badge badge-pending">Unverified</span></td>
+            <td style="color:var(--text2)">Mar 2026</td>
+            <td><button class="btn" style="font-size:11px;padding:3px 8px">Edit</button></td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">Mr. S. Banda</td>
+            <td style="color:var(--text2)">s.banda@uni.ac</td>
+            <td><span class="badge badge-staff">Staff</span></td>
+            <td><span class="badge badge-rejected">Suspended</span></td>
+            <td style="color:var(--text2)">Feb 2025</td>
+            <td><button class="btn" style="font-size:11px;padding:3px 8px">Edit</button></td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">Prof. A. Nkosi</td>
+            <td style="color:var(--text2)">a.nkosi@uni.ac</td>
+            <td><span class="badge badge-staff">Staff</span></td>
+            <td><span class="badge badge-approved">Active</span></td>
+            <td style="color:var(--text2)">Aug 2023</td>
+            <td><button class="btn" style="font-size:11px;padding:3px 8px">Edit</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+        <span style="font-size:12px;color:var(--text2)">Showing 5 of 248 users</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn" style="font-size:12px">Previous</button>
+          <button class="btn primary" style="font-size:12px">1</button>
+          <button class="btn" style="font-size:12px">2</button>
+          <button class="btn" style="font-size:12px">Next</button>
+        </div>
+      </div>
+    </div>
+    <div class="wf-footer"><span>Screen 7 of 7</span><span>UC-10 — Manage users (FR-A3, FR-M2)</span></div>
+  </div>
+
+</div>
+
+<script>
+const screens = [
+  { id:'s-login',    label:'1. Login' },
+  { id:'s-register', label:'2. Register' },
+  { id:'s-board',    label:'3. Notice board' },
+  { id:'s-events',   label:'4. Events' },
+  { id:'s-post',     label:'5. Post notice' },
+  { id:'s-admin',    label:'6. Admin dashboard' },
+  { id:'s-users',    label:'7. User management' },
+];
+const labels = ['Login','Register','Notice board','Events','Post notice','Admin dashboard','User management'];
+const sw = document.getElementById('switcher');
+const lbl = document.getElementById('screen-label');
+
+screens.forEach((sc, i) => {
+  const b = document.createElement('button');
+  b.className = 'scr-btn' + (i === 0 ? ' active' : '');
+  b.textContent = sc.label;
+  b.onclick = () => {
+    document.querySelectorAll('.wf').forEach(w => w.classList.remove('active'));
+    document.querySelectorAll('.scr-btn').forEach(x => x.classList.remove('active'));
+    document.getElementById(sc.id).classList.add('active');
+    b.classList.add('active');
+    lbl.textContent = labels[i];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  sw.appendChild(b);
+});
+</script>
+</body>
+</html>
