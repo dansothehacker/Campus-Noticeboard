@@ -3,10 +3,10 @@
 //  db.php — Secure PDO database connection
 // ============================================================
 
-define('DB_HOST',   'localhost');
-define('DB_NAME',   'campus_noticeboard');
-define('DB_USER',   'root');
-define('DB_PASS',   '');          // Change this to a real password before going live
+define('DB_HOST',   'sql113.infinityfree.com');
+define('DB_NAME',   'if0_41721868_CampusNoticeboard');
+define('DB_USER',   'if0_41721868');
+define('DB_PASS',   'Dannai200690');          // Change this to a real password before going live
 define('DB_CHARSET','utf8mb4');   // utf8mb4 supports emojis and all Unicode
 
 $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET;
