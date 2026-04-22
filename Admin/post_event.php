@@ -1,6 +1,9 @@
+
 <?php
 session_start();
 require '../db.php';
+require 'security.php'; 
+csrf_verify();           
 
 if (!isset($_SESSION['user_id']) || !in_array($_SESSION['role'], ['admin', 'staff'])) {
     header('Location: ../login.php');
@@ -134,6 +137,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="POST">
+            <?= csrf_field() ?>
             <div class="form-group">
                 <label>Event Title</label>
                 <input type="text" name="title" placeholder="e.g. Annual Science Fair" required

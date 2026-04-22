@@ -1,7 +1,9 @@
+
 <?php
 session_start();
 require 'db.php';
-
+require 'security.php'; 
+csrf_verify();         
 $error   = '';
 $success = '';
 
@@ -235,6 +237,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <?php if (!$success): ?>
         <form method="POST">
+            <?= csrf_field() ?>
             <div class="form-group">
                 <label for="full_name">Full Name</label>
                 <input type="text" id="full_name" name="full_name"

@@ -1,3 +1,9 @@
+
+<?php
+session_start();
+require 'db.php';
+require 'security.php'; 
+csrf_verify();          
 <?php
 session_start();
 require 'db.php';
@@ -210,6 +216,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="POST">
+            <?= csrf_field() ?>
             <div class="form-group">
                 <label for="email">Email Address</label>
                 <input type="email" id="email" name="email" 

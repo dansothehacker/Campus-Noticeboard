@@ -1,6 +1,9 @@
+
 <?php
 session_start();
 require '../db.php';
+require 'security.php'; 
+csrf_verify();           
 
 // Only admin or staff can access
 if (!isset($_SESSION['user_id']) || !in_array($_SESSION['role'], ['admin', 'staff'])) {
@@ -353,6 +356,7 @@ $stats = [
             <div class="actions">
                 <!-- Approve -->
                 <form method="POST">
+                    <?= csrf_field() ?>
                     <input type="hidden" name="post_id"   value="<?= $post['post_id'] ?>">
                     <input type="hidden" name="post_type" value="<?= $post['post_type'] ?>">
                     <input type="hidden" name="action"    value="approve">

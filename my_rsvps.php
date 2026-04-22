@@ -1,6 +1,9 @@
+
 <?php
 session_start();
 require 'db.php';
+require 'security.php';
+csrf_verify();
 
 // Must be logged in
 if (!isset($_SESSION['user_id'])) {
@@ -478,6 +481,7 @@ $past_rsvps = $past->fetchAll(PDO::FETCH_ASSOC);
         <h3>Cancel RSVP?</h3>
         <p id="modalEventName"></p>
         <form method="POST" action="my_rsvps.php">
+            <?= csrf_field() ?>
             <input type="hidden" name="cancel_rsvp" value="1">
             <input type="hidden" name="event_id" id="modalEventId">
             <div class="modal-actions">

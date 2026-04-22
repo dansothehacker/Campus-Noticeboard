@@ -1,6 +1,9 @@
+
 <?php
 session_start();
 require 'db.php';
+require 'security.php'; 
+csrf_verify();          
 
 // Must be logged in
 if (!isset($_SESSION['user_id'])) {
@@ -353,6 +356,7 @@ $seats_left = $event['capacity'] > 0 ? $event['capacity'] - $rsvp_count : null;
                     Confirm your attendance by clicking the button below.
                 </p>
                 <form method="POST">
+                    <?= csrf_field() ?>
                     <input type="hidden" name="action" value="rsvp">
                     <button type="submit" class="btn btn-rsvp">✅ Confirm RSVP</button>
                 </form>

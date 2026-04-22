@@ -7,6 +7,8 @@ if (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] === 'off') {
 
 session_start();
 require 'db.php'; 
+require 'security.php';
+csrf_verify(); // checks POST token automatically
 
 $search   = trim($_GET['search'] ?? '');
 $category = (int)($_GET['category'] ?? 0);
