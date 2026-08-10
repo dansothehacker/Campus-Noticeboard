@@ -8,7 +8,6 @@ A full-stack web application built for university campuses to manage notices, ev
 
 ## 📸 Screenshots
 
-> _Add your screenshots here by dragging images into this section on GitHub_
 
 | Notice Board | Events Page |
 |---|---|
@@ -178,6 +177,6 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 👤 Author
 
-**Danso** — [@dansothehacker](https://github.com/dansothehacker)
+**Danso** — [@dansothehacker](https://github.com/Danai-Mlambo)
 
 > Built as a first full-stack project — from localhost to live deployment. 🚀
